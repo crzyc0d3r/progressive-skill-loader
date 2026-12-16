@@ -1,4 +1,4 @@
-# progressive-skill-loader
+# Progressive loading for agent skills
 
 A minimal, dependency-free implementation of the **Agent Skills** pattern:
 folders containing a `SKILL.md` (YAML frontmatter + Markdown instructions,
@@ -48,22 +48,7 @@ procedural knowledge that reshapes how the agent approaches a task.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph disk [skills directory]
-        S1[commit-message/SKILL.md<br/>references/ scripts/]
-        S2[release-notes/SKILL.md]
-        S3[code-review/SKILL.md]
-    end
-    disk -->|discover + validate| R[SkillRegistry]
-    R -->|tier 1: name + description only| C[system prompt catalog]
-    U[user request] --> M{route by<br/>description match}
-    C --> M
-    M -->|tier 2| B[full SKILL.md body]
-    B -->|tier 3, on demand| REF[reference files]
-    B -->|tier 3, execute| SCR[script -> stdout only]
-    R --> L[ContextLedger<br/>token accounting]
-```
+![Progressive loading for agent skills · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
